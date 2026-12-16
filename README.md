@@ -72,7 +72,7 @@ portfolio/
 
 **RouterForge NOC**
 Gerador de configuração MikroTik com failover automático entre até 3 links WAN. Script RouterOS completo com Netwatch, NAT, Firewall e QoS.
-Acesse: [luciano-veiga.github.io/-routerforge-noc](https://luciano-veiga.github.io/-routerforge-noc/)
+Acesse: [luciano-veiga.github.io/routerforge-noc](https://luciano-veiga.github.io/routerforge-noc/)
 
 ---
 
