@@ -29,12 +29,6 @@ img{max-width:100%;display:block}
 .wrap{width:min(1240px,calc(100% - 40px));margin:0 auto}
 .mono{font-family:"IBM Plex Mono",monospace}
 
-/* test banner */
-.testbar{background:linear-gradient(90deg,var(--blue2),#0e7490);color:#fff;font-size:.86rem}
-.testbar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:9px 0}
-.testbar strong{font-weight:800}
-.testbar button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;min-height:36px;padding:6px 14px;font-weight:700;flex:none}
-
 /* header */
 header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .header-in{display:flex;align-items:center;gap:18px;padding:14px 0}
@@ -238,18 +232,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + max(env(safe-
   .photo-chip{position:static;margin-top:14px;width:fit-content}
   .more-links{margin-left:0}
   .btn{flex:1 1 auto}
-  .testbar .wrap{align-items:flex-start}
 }
 </style>
 </head>
 <body>
-
-<div class="testbar" id="testbar">
-  <div class="wrap">
-    <div><strong>Modelo para teste.</strong> Esta é a prévia adaptada para você abrir, navegar e reagir. Seu site atual continua no ar, sem alteração.</div>
-    <button type="button" id="closeTest">Entendi</button>
-  </div>
-</div>
 
 <header>
   <div class="wrap header-in">
@@ -598,11 +584,6 @@ detecta queda, registra e alerta
 
 <script>
 (function(){
-  // test banner
-  document.getElementById('closeTest').addEventListener('click',function(){
-    document.getElementById('testbar').remove();
-  });
-
   // theme
   var root=document.documentElement, themeBtn=document.getElementById('themeBtn');
   function syncTheme(){ themeBtn.textContent = root.getAttribute('data-theme')==='dark' ? '☀' : '☾'; }
