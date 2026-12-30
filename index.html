@@ -143,6 +143,61 @@ h2{font-size:clamp(2rem,4vw,3.15rem);line-height:1.05;letter-spacing:-.04em;marg
 .more-bar p{color:var(--muted);margin:0;max-width:30rem}
 .more-links{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto}
 
+/* antes / depois arrastável */
+.ba-shell{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:30px;padding:18px;box-shadow:var(--shadow)}
+.ba{--pos:50%;position:relative;border:1px solid var(--line2);border-radius:22px;overflow:hidden;cursor:ew-resize;user-select:none;-webkit-user-select:none;touch-action:pan-y;background:#060d1d}
+.ba-layer{color:#e8efff}
+.ba-after{position:relative;background:radial-gradient(560px 300px at 88% 0%,rgba(52,211,153,.20),transparent 65%),linear-gradient(150deg,#071a1c,#060d1d 62%)}
+.ba-before{position:absolute;inset:0;z-index:2;background:radial-gradient(560px 300px at 12% 0%,rgba(248,113,113,.24),transparent 65%),linear-gradient(150deg,#1d0d16,#0a0f22 62%);clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-scene{padding:64px 28px 28px}
+.ba-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ba-label{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:7px 14px;border:1px solid}
+.ba-before .ba-label{color:#fca5a5;border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.12)}
+.ba-after .ba-label{color:#6ee7b7;border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.12)}
+.ba-top .ba-link-name{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:#8fa6cc}
+.ba-status{margin-left:auto;font-weight:800;font-size:.95rem;display:inline-flex;align-items:center;gap:8px}
+.ba-status i{width:10px;height:10px;border-radius:50%;flex:none}
+.ba-before .ba-status{color:#f87171}.ba-before .ba-status i{background:#f87171;box-shadow:0 0 0 5px rgba(248,113,113,.18)}
+.ba-after .ba-status{color:#34d399}.ba-after .ba-status i{background:#34d399;box-shadow:0 0 0 5px rgba(52,211,153,.18)}
+.ba-graph{margin-top:20px;background:rgba(3,8,18,.72);border:1px solid #1c2f52;border-radius:16px;padding:16px 18px 10px}
+.ba-graph-head{display:flex;justify-content:space-between;gap:12px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#7f92b8}
+.ba-graph svg{width:100%;height:170px;display:block;margin-top:8px}
+.ba-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.ba-metrics div{background:rgba(10,21,41,.88);border:1px solid #1c2f52;border-radius:14px;padding:14px 16px;min-width:0}
+.ba-metrics span{display:block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#7f92b8}
+.ba-metrics b{font-size:clamp(1.25rem,2.6vw,1.8rem);letter-spacing:-.02em;white-space:nowrap}
+.ba-before .ba-metrics b{color:#fca5a5}
+.ba-after .ba-metrics b{color:#6ee7b7}
+.ba-metrics small{display:block;color:#8fa6cc;font-size:.82rem;margin-top:2px}
+.ba-topology{display:flex;align-items:center;gap:0;margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:#a9b8d6}
+.ba-node{flex:none;border:1px solid #27406e;background:#0a1529;border-radius:10px;padding:8px 12px;white-space:nowrap}
+.ba-wire{flex:1;height:3px;border-radius:99px;min-width:14px;position:relative}
+.ba-before .ba-wire{background:repeating-linear-gradient(90deg,#f87171 0 8px,transparent 8px 15px)}
+.ba-after .ba-wire{background:linear-gradient(90deg,var(--blue),var(--green))}
+.ba-tag{position:absolute;top:16px;z-index:4;pointer-events:none;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:7px 14px;border:1px solid;backdrop-filter:blur(6px)}
+.ba-tag-before{left:16px;color:#fca5a5;border-color:rgba(248,113,113,.55);background:rgba(60,12,20,.72)}
+.ba-tag-after{right:16px;color:#6ee7b7;border-color:rgba(52,211,153,.55);background:rgba(6,46,34,.72)}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);z-index:3;width:0;outline:none}
+.ba-handle::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(5,11,24,.45),0 0 22px rgba(56,189,248,.75)}
+.ba-knob{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:1.05rem;font-weight:900;letter-spacing:.08em;border:3px solid #fff;box-shadow:0 14px 34px rgba(0,0,0,.5);cursor:ew-resize}
+.ba-handle:focus-visible .ba-knob{outline:3px solid var(--cyan);outline-offset:3px}
+.ba.dragging .ba-knob{background:var(--blue2)}
+.ba-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:.94rem}
+.ba-foot .ba-hint{display:inline-flex;align-items:center;gap:9px;font-weight:700;color:var(--text)}
+.ba-foot .ba-hint i{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);display:grid;place-items:center;color:var(--cyan);font-style:normal;flex:none}
+.ba-foot .ba-note{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2)}
+@media(max-width:720px){
+  .ba-shell{padding:12px}
+  .ba-scene{padding:56px 16px 20px}
+  .ba-graph svg{height:120px}
+  .ba-metrics{gap:8px}
+  .ba-metrics div{padding:11px 12px}
+  .ba-metrics small{display:none}
+  .ba-node{padding:7px 8px;font-size:.66rem}
+  .ba-status{margin-left:0}
+  .ba-foot .ba-note{margin-left:0}
+}
+
 /* areas */
 .area-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:26px}
 .area{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:30px}
@@ -429,6 +484,95 @@ detecta queda, registra e alerta
   </div>
 </section>
 
+<!-- ANTES / DEPOIS ARRASTÁVEL -->
+<section id="antes-depois">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-badge"><i></i>Antes e depois interativo</span>
+      <h2>Arraste e veja o link sair do degradado para o normalizado</h2>
+      <p class="sec-lead">A mesma cena dos dois lados da divisória: à esquerda, o link de borda degradado, com latência alta, perda e jitter; à direita, o mesmo link depois do diagnóstico e do ajuste. Puxe a alça com o mouse ou com o dedo para revelar cada estado.</p>
+    </div>
+
+    <div class="ba-shell">
+      <div class="ba" id="baCompare" aria-label="Comparativo arrastável entre link degradado e link normalizado">
+        <!-- DEPOIS (camada de baixo) -->
+        <div class="ba-layer ba-after" aria-hidden="true">
+          <div class="ba-scene">
+            <div class="ba-top">
+              <span class="ba-link-name">link de borda • monitoramento contínuo</span>
+              <span class="ba-status"><i></i>Operando normal</span>
+            </div>
+            <div class="ba-graph">
+              <div class="ba-graph-head"><span>Latência do link</span><span>limite saudável: 50 ms</span></div>
+              <svg viewBox="0 0 800 220" preserveAspectRatio="none" role="img" aria-label="Gráfico de latência baixa e estável">
+                <g stroke="#1c2f52" stroke-width="1">
+                  <line x1="0" y1="40" x2="800" y2="40"/><line x1="0" y1="95" x2="800" y2="95"/><line x1="0" y1="150" x2="800" y2="150"/><line x1="0" y1="205" x2="800" y2="205"/>
+                </g>
+                <line x1="0" y1="120" x2="800" y2="120" stroke="#f5b544" stroke-width="1.5" stroke-dasharray="7 7" opacity=".65"/>
+                <path d="M0,182 C90,176 150,186 230,180 C320,173 390,184 470,178 C560,172 640,182 720,177 L800,180 L800,220 L0,220 Z" fill="rgba(52,211,153,.16)"/>
+                <path d="M0,182 C90,176 150,186 230,180 C320,173 390,184 470,178 C560,172 640,182 720,177 L800,180" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="ba-metrics">
+              <div><span>Latência</span><b>18 ms</b><small>estável no horário de pico</small></div>
+              <div><span>Perda de pacotes</span><b>0,1%</b><small>dentro do esperado</small></div>
+              <div><span>Jitter</span><b>3 ms</b><small>chamada e jogo sem travar</small></div>
+            </div>
+            <div class="ba-topology">
+              <span class="ba-node">Cliente</span><span class="ba-wire"></span>
+              <span class="ba-node">MikroTik</span><span class="ba-wire"></span>
+              <span class="ba-node">Borda • BGP</span><span class="ba-wire"></span>
+              <span class="ba-node">Internet</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANTES (camada de cima, recortada pela divisória) -->
+        <div class="ba-layer ba-before" aria-hidden="true">
+          <div class="ba-scene">
+            <div class="ba-top">
+              <span class="ba-link-name">link de borda • monitoramento contínuo</span>
+              <span class="ba-status"><i></i>Degradação ativa</span>
+            </div>
+            <div class="ba-graph">
+              <div class="ba-graph-head"><span>Latência do link</span><span>limite saudável: 50 ms</span></div>
+              <svg viewBox="0 0 800 220" preserveAspectRatio="none" role="img" aria-label="Gráfico de latência alta e instável">
+                <g stroke="#1c2f52" stroke-width="1">
+                  <line x1="0" y1="40" x2="800" y2="40"/><line x1="0" y1="95" x2="800" y2="95"/><line x1="0" y1="150" x2="800" y2="150"/><line x1="0" y1="205" x2="800" y2="205"/>
+                </g>
+                <line x1="0" y1="120" x2="800" y2="120" stroke="#f5b544" stroke-width="1.5" stroke-dasharray="7 7" opacity=".65"/>
+                <path d="M0,150 L70,96 L130,138 L200,58 L270,112 L340,44 L410,104 L480,66 L550,126 L620,52 L690,98 L760,70 L800,92 L800,220 L0,220 Z" fill="rgba(248,113,113,.16)"/>
+                <path d="M0,150 L70,96 L130,138 L200,58 L270,112 L340,44 L410,104 L480,66 L550,126 L620,52 L690,98 L760,70 L800,92" fill="none" stroke="#f87171" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="ba-metrics">
+              <div><span>Latência</span><b>148 ms</b><small>picos acima do limite saudável</small></div>
+              <div><span>Perda de pacotes</span><b>8,4%</b><small>retransmissão e lentidão</small></div>
+              <div><span>Jitter</span><b>42 ms</b><small>voz picotando, jogo travando</small></div>
+            </div>
+            <div class="ba-topology">
+              <span class="ba-node">Cliente</span><span class="ba-wire"></span>
+              <span class="ba-node">MikroTik</span><span class="ba-wire"></span>
+              <span class="ba-node">Borda • BGP</span><span class="ba-wire"></span>
+              <span class="ba-node">Internet</span>
+            </div>
+          </div>
+        </div>
+
+        <span class="ba-tag ba-tag-before">Antes • Degradado</span>
+        <span class="ba-tag ba-tag-after">Depois • Normalizado</span>
+        <div class="ba-handle" id="baHandle" tabindex="0" role="slider" aria-label="Divisória do comparativo: arraste ou use as setas do teclado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Metade degradado, metade normalizado">
+          <span class="ba-knob" aria-hidden="true">‹›</span>
+        </div>
+      </div>
+      <div class="ba-foot">
+        <span class="ba-hint"><i>‹›</i>Arraste a alça, clique em qualquer ponto ou use as setas do teclado.</span>
+        <span class="ba-note">Cenário ilustrativo de comparação</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ÁREAS -->
 <section class="alt" id="areas">
   <div class="wrap">
@@ -643,6 +787,52 @@ detecta queda, registra e alerta
       if(!wasOpen){ item.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
     });
   });
+
+  // antes / depois arrastável (mouse, toque e teclado)
+  var ba=document.getElementById('baCompare'), baHandle=document.getElementById('baHandle');
+  if(ba && baHandle){
+    var baPos=50, baDragging=false;
+    function baSet(pct){
+      baPos=Math.max(2,Math.min(98,pct));
+      ba.style.setProperty('--pos', baPos+'%');
+      baHandle.setAttribute('aria-valuenow', String(Math.round(baPos)));
+      baHandle.setAttribute('aria-valuetext',
+        baPos<35 ? 'Mostrando mais o link normalizado' :
+        baPos>65 ? 'Mostrando mais o link degradado' :
+        'Metade degradado, metade normalizado');
+    }
+    function baFromEvent(e){
+      var r=ba.getBoundingClientRect();
+      if(r.width>0) baSet(((e.clientX-r.left)/r.width)*100);
+    }
+    ba.addEventListener('pointerdown',function(e){
+      baDragging=true;
+      ba.classList.add('dragging');
+      if(ba.setPointerCapture){ try{ ba.setPointerCapture(e.pointerId); }catch(err){} }
+      baFromEvent(e);
+      baHandle.focus({preventScroll:true});
+      e.preventDefault();
+    });
+    ba.addEventListener('pointermove',function(e){
+      if(baDragging) baFromEvent(e);
+    });
+    function baStop(){
+      baDragging=false;
+      ba.classList.remove('dragging');
+    }
+    ba.addEventListener('pointerup',baStop);
+    ba.addEventListener('pointercancel',baStop);
+    baHandle.addEventListener('keydown',function(e){
+      var step=e.shiftKey?10:4, handled=true;
+      if(e.key==='ArrowLeft'||e.key==='ArrowDown') baSet(baPos-step);
+      else if(e.key==='ArrowRight'||e.key==='ArrowUp') baSet(baPos+step);
+      else if(e.key==='Home') baSet(2);
+      else if(e.key==='End') baSet(98);
+      else handled=false;
+      if(handled) e.preventDefault();
+    });
+    baSet(50);
+  }
 
   // scrollspy + to top
   var links=Array.prototype.slice.call(nav.querySelectorAll('a'));
