@@ -1,0 +1,46 @@
+<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>A internet não é uma nuvem | Luciano Veiga</title><meta name='description' content='DNS, IXP, BGP, anycast, CDN e nuvem explicados por quem opera rede.'><style>body{margin:0;font-family:Arial,sans-serif;background:#07111f;color:#e8f1ff}main{max-width:920px;margin:auto;padding:32px 22px 70px;line-height:1.7}a{color:#35d0ba}h1{font-size:clamp(34px,6vw,58px);line-height:1.08}h2{color:#35d0ba;margin-top:42px}.card{background:#0d1d33;border:1px solid #1e3a5f;border-radius:20px;padding:24px;margin:22px 0}img{width:100%;border-radius:16px;border:1px solid #1e3a5f}.muted{color:#a9bdd6}.tag{color:#35d0ba;font-weight:bold;text-transform:uppercase;letter-spacing:.08em}</style></head><body><main><p><a href='../'>← Todos os artigos</a></p><h1>A internet não é uma nuvem. É estrada, entroncamento e decisão.</h1><p class='muted'>Luciano Veiga • 01 de janeiro de 2027</p>
+<p>Muita gente desenha a internet como uma nuvem.</p>
+<p>Usuário de um lado. Servidor do outro. Uma seta no meio.</p>
+<p>Na operação, a história é outra. Entre o clique e a resposta tem DNS, sistema autônomo, ponto de troca, BGP, fibra, cabo submarino, CDN e uma série de decisões que ninguém vê quando está tudo funcionando.</p>
+<p>É quando algo degrada que essa infraestrutura escondida aparece.</p>
+<h2>Primeiro, o nome vira endereço</h2>
+<p>O cliente digita um nome. A rede precisa de um IP.</p>
+<p>O resolvedor recursivo pergunta na hierarquia do DNS até chegar no servidor autoritativo, que conhece a resposta de verdade. Depois ele guarda em cache pelo tempo do TTL.</p>
+<p>Aqui mora um detalhe que pega muita migração: baixar o TTL na hora da troca não apaga o cache de quem já aprendeu o endereço velho. Quem planeja baixa antes, espera o TTL antigo vencer e só então troca.</p>
+<p>É igual trocar o número da portaria sem avisar. Quem guardou o número velho continua ligando para o lugar errado.</p>
+<img src='imagens/01-dns.png' alt='Diagrama próprio do DNS hierárquico'><h2>Depois, as redes precisam se encontrar</h2>
+<p>A internet não é uma rede só. São milhares de sistemas autônomos conversando.</p>
+<p>Um provedor pode comprar trânsito para alcançar o mundo. Pode também trocar tráfego direto com outra rede, no peering. E pode fazer isso com muita gente ao mesmo tempo dentro de um ponto de troca, o IXP.</p>
+<p>Sem troca local, acontece o absurdo que quem opera já viu: tráfego entre dois pontos da mesma cidade sai, dá a volta por longe e volta. Latência alta, custo alto e o cliente achando que o problema é o Wi-Fi dele.</p>
+<p>Peering bem feito é atalho legítimo. Menos caminho, menos custo, menos dependência.</p>
+<h2>BGP escolhe por política, não por velocidade</h2>
+<p>Esse é o ponto que mais confunde.</p>
+<p>O BGP anuncia prefixos e cada rede escolhe a saída conforme preferência, custo e acordo comercial. Rota por peering local costuma ganhar de rota por trânsito pago. Não porque é a mais rápida no mapa, mas porque faz sentido na política da rede.</p>
+<p>Por isso, olhar só o AS path e concluir que o caminho é bom pode enganar. Um único AS no caminho pode atravessar um oceano. Vários AS podem estar todos dentro da mesma cidade.</p>
+<p>BGP não mede latência. Quem mede é a operação, com monitoramento, histórico e leitura de rota.</p>
+<p>Quando uma rota some, ela é retirada e as redes reconvergem. Nesse intervalo, o cliente sente. É o famoso “voltou sozinho” que, na verdade, foi convergência trabalhando.</p>
+<img src='imagens/02-bgp-ixp.png' alt='Diagrama próprio de BGP, peering e IXP'><h2>Distância física cobra pedágio</h2>
+<p>Fibra não faz milagre.</p>
+<p>A luz na fibra anda perto de 200 quilômetros por milissegundo. Um caminho de 6.000 quilômetros de ida e volta já entrega algo perto de 60 milissegundos só de viagem, sem contar fila e processamento.</p>
+<p>Aplicação que faz consulta atrás de consulta, esperando uma terminar para começar a outra, paga esse pedágio várias vezes. Depois o problema aparece como lentidão e todo mundo olha para a banda, quando o gargalo é distância e desenho da aplicação.</p>
+<h2>Um IP, vários lugares: anycast</h2>
+<p>O mesmo endereço pode ser anunciado de vários lugares ao mesmo tempo. É o anycast, usado em serviço como o DNS público do Google.</p>
+<p>Cada usuário cai no local que a rota da rede dele prefere. Nem sempre é o mais perto no mapa. É o melhor caminho segundo o BGP daquela rede.</p>
+<p>Se um local adoece, o anúncio dele é retirado e o tráfego migra para outro. Sem trocar DNS, sem esperar cache. O cuidado é com conexão já aberta, que pode precisar reconectar quando muda de local.</p>
+<p>Para quem opera provedor, anycast bem alcançado é diferença visível em DNS, CDN e serviço crítico.</p>
+<img src='imagens/03-anycast-cdn.png' alt='Diagrama próprio de anycast e CDN'><h2>CDN coloca o conteúdo perto de quem pede</h2>
+<p>A CDN guarda cópia do conteúdo em pontos de presença espalhados. A escolha do ponto pode usar DNS, anycast ou os dois juntos.</p>
+<p>Se a cópia está fresca, responde na hora. Se não está, busca na origem, entrega e guarda para o próximo pedido.</p>
+<p>É por isso que vídeo e página pesada podem abrir rápido mesmo com a origem longe. O conteúdo já estava perto, esperando.</p>
+<h2>Nuvem também tem geografia</h2>
+<p>Região, zona de disponibilidade e borda não são a mesma coisa.</p>
+<p>Região é a área geográfica. Zona é o conjunto de data centers com energia e rede independentes dentro da região. Borda é onde o conteúdo fica perto do usuário.</p>
+<p>Replicar dado entre zonas também tem preço. Réplica assíncrona responde rápido, mas pode perder confirmação recente se a zona cair no meio do caminho. Réplica síncrona protege o dado, mas cada escrita espera a cópia do outro lado.</p>
+<p>Não existe desenho grátis. Existe troca consciente.</p>
+<h2>O que fica para quem opera</h2>
+<p>Internet boa não é só banda contratada.</p>
+<p>É DNS bem cuidado, peering onde faz sentido, política BGP coerente, monitoramento que mostra caminho e latência, e conteúdo perto do cliente.</p>
+<p>Quando o cliente diz que está lento, a resposta raramente está em um ponto só. Está na estrada inteira.</p>
+<p>E é justamente essa estrada escondida que separa quem só vende link de quem opera rede de verdade.</p>
+<p>Redes inteligentes. Pessoas conectadas.</p>
+<p>Rascunho de Luciano Veiga, inspirado em leitura técnica sobre infraestrutura da internet, reescrito com experiência própria de operação. Diagramas animados na pasta `diagramas`.</p></main></body></html>
